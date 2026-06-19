@@ -1,0 +1,21 @@
+{
+  "name": "founder-market-fit",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^8.0.12"
+  },
+  "dependencies": {
+    "@googlemaps/js-api-loader": "^2.1.1",
+    "@googlemaps/markerclusterer": "^2.6.2",
+    "@studio-freight/lenis": "^1.0.42",
+    "@supabase/supabase-js": "^2.108.2",
+    "gsap": "^3.15.0"
+  }
+}

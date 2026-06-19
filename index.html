@@ -1,0 +1,1638 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سكن — ظبط سكنك قرب جامعتك</title>
+  <meta name="description" content="سكن — أول منصة تظبطلك سكنك في مدينة بدر. شقق و أوض متوثقة، أصحاب بيوت حقيقيين، وفلوسك في أمان — خطوتين من BUC و ERU." />
+  <link rel="icon" type="image/svg+xml" href="/sakan-logo.svg" />
+</head>
+<body>
+
+  <!-- Custom GSAP Cursor -->
+  <div class="sakan-cursor" id="sakan-cursor">
+    <span class="sakan-cursor-text">عرض</span>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       CINEMATIC PRELOADER — Sakan Commercial Splash
+       ══════════════════════════════════════════════════════════════ -->
+  <div id="sakan-preloader">
+    <!-- Staggered Vertical Blinds -->
+    <div class="preloader-blind"></div>
+    <div class="preloader-blind"></div>
+    <div class="preloader-blind"></div>
+    <div class="preloader-blind"></div>
+
+    <!-- Counter Layer (independent, absolute centered) -->
+    <div class="preloader-counter-layer">
+      <div class="loader-count">0%</div>
+    </div>
+
+    <!-- Brand Layer (independent, absolute dead-center) -->
+    <div class="preloader-brand-layer">
+      <img src="/sakan-logo.svg" alt="Sakan" class="preloader-logo" />
+      <div class="credit-mask">
+        <p class="creator-credit">Designed & Developed by Khalid Mohamed</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       NAVIGATION
+       ══════════════════════════════════════════════════════════════ -->
+  <nav class="nav" id="main-nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo" onclick="showPage('landing')">
+        <img src="/sakan-logo.svg" alt="Sakan Logo" class="brand-logo-img" />
+      </a>
+      
+      <!-- Dynamic nav links injected by renderNavigation() -->
+      <ul class="nav-links" id="nav-links"></ul>
+      
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" aria-label="تبديل الوضع">🌙</button>
+        <button class="btn btn-outline btn-sm nav-desktop-only nav-auth-btn" onclick="openModal('auth-modal')">ادخل حسابك</button>
+        <button class="btn btn-accent btn-sm nav-desktop-only nav-auth-btn" onclick="openModal('auth-modal')">اعمل حساب ببلاش</button>
+        <!-- Profile dropdown (hidden until logged in) -->
+        <div class="nav-user-container nav-desktop-only" id="nav-user-dropdown-wrap">
+          <div class="nav-user" id="nav-user-pill" onclick="toggleProfileDropdown()">
+            <div class="nav-user-avatar" id="nav-user-avatar"></div>
+            <div>
+              <div class="nav-user-name" id="nav-user-name-display"></div>
+              <div class="nav-user-role" id="nav-user-role-label">طالب</div>
+            </div>
+            <span class="nav-user-chevron">▾</span>
+          </div>
+          <div class="profile-dropdown" id="profile-dropdown">
+            <div class="profile-dropdown-header">
+              <div class="nav-user-avatar" id="dropdown-avatar" style="width:40px;height:40px;font-size:16px;"></div>
+              <div>
+                <div id="dropdown-name-display" style="font-weight:700;font-size:14px;"></div>
+                <div class="nav-user-role" id="dropdown-role-label" style="font-size:12px;">طالب</div>
+              </div>
+            </div>
+            <div class="profile-dropdown-divider"></div>
+            <button class="profile-dropdown-item" id="btn-switch-role" onclick="switchRole()">
+              <span>🔄</span> تبديل الحساب
+            </button>
+            <button class="profile-dropdown-item" onclick="logout()">
+              <span>🚪</span> تسجيل الخروج
+            </button>
+          </div>
+        </div>
+        <button class="hamburger" id="hamburger-btn" onclick="toggleMobileMenu()" aria-label="القائمة">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu-overlay" id="mobile-menu">
+    <div class="mobile-menu" id="mobile-menu-links">
+      <!-- Dynamic mobile menu links injected by renderNavigation() -->
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" id="bottom-nav">
+    <!-- Dynamic bottom nav items injected by renderNavigation() -->
+  </nav>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       PAGE 1: LANDING / HOME
+       ══════════════════════════════════════════════════════════════ -->
+  <main class="page active" id="page-landing">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-bg">
+        <div class="hero-bg-gradient"></div>
+        <div class="hero-bg-grid"></div>
+        <div class="hero-orb hero-orb-1"></div>
+        <div class="hero-orb hero-orb-2"></div>
+        <div class="hero-orb hero-orb-3"></div>
+        <!-- Ambient Mesh Gradient Orbs -->
+        <div class="hero-mesh-orb hero-mesh-orb-1"></div>
+        <div class="hero-mesh-orb hero-mesh-orb-2"></div>
+        <div class="hero-mesh-orb hero-mesh-orb-3"></div>
+      </div>
+      
+      <div class="hero-content">
+        <div class="hero-text">
+          <h1>سكنك في المضمون<br/><span class="highlight">وخطوتين من جامعتك</span></h1>
+          <p class="gsap-reveal">أول منصة تظبطلك سكنك في مدينة بدر. شقق و أوض متوثقة، أصحاب بيوت حقيقيين، وفلوسك محمية — كل اللي محتاجه عشان تسكن مرتاح جنب BUC أو ERU.</p>
+          
+          <div class="hero-cta">
+            <button class="btn btn-accent btn-lg" onclick="showPage('discover')">
+              🔍 دور على سكنك دلوقتي
+            </button>
+            <button class="btn btn-outline btn-lg" onclick="openModal('auth-modal')" data-role="host-only">
+              🏠 عندك شقة؟ سجّلها هنا
+            </button>
+          </div>
+          
+          <div class="hero-stats gsap-reveal">
+            <div class="hero-stat">
+              <div class="hero-stat-number">350+</div>
+              <div class="hero-stat-label">شقة متوثقة</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-number">2,800+</div>
+              <div class="hero-stat-label">طالب معانا</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-number">4.8</div>
+              <div class="hero-stat-label">تقييم عام</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="hero-visual">
+          <div class="hero-mockup">
+            <div class="hero-float-badge hero-float-badge-1">
+              ✅ <span>مالك موثّق</span>
+            </div>
+            <div class="hero-float-badge hero-float-badge-2">
+              🛡️ <span>فلوسك في أمان</span>
+            </div>
+            <div class="hero-float-badge hero-float-badge-3">
+              ⭐ <span>تقييم 4.9</span>
+            </div>
+            
+            <div class="hero-phone">
+              <div class="hero-phone-notch"></div>
+              <div class="hero-phone-screen">
+                <div class="phone-search-bar">
+                  🔍 دور في مدينة بدر...
+                </div>
+                <div class="phone-map">
+                  <div class="phone-map-pin"></div>
+                  <div class="phone-map-pin"></div>
+                  <div class="phone-map-pin"></div>
+                  <div class="phone-map-pin"></div>
+                </div>
+                <div class="phone-card-mini">
+                  <div class="phone-card-mini-img"></div>
+                  <div class="phone-card-mini-info">
+                    <div class="phone-card-mini-title">
+                      شقة مفروشة — بدر
+                      <span class="verified-dot">✓</span>
+                    </div>
+                    <div class="phone-card-mini-sub">5 دقائق من BUC</div>
+                    <div class="phone-card-mini-price">3,500 EGP</div>
+                  </div>
+                </div>
+                <div class="phone-card-mini">
+                  <div class="phone-card-mini-img" style="background: linear-gradient(135deg, #d5f5e3, #a3e4d7);"></div>
+                  <div class="phone-card-mini-info">
+                    <div class="phone-card-mini-title">
+                      غرفة مشتركة — الحي الأول
+                      <span class="verified-dot">✓</span>
+                    </div>
+                    <div class="phone-card-mini-sub">10 دقائق من ERU</div>
+                    <div class="phone-card-mini-price">1,800 EGP</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+      <div class="section-header gsap-reveal">
+        <div class="section-badge">✨ ليه سكن؟</div>
+        <h2 class="section-title">كل اللي محتاجه في مكان واحد</h2>
+        <p class="section-subtitle">اتعملت خصيصي لطلاب بدر — عشان إحنا عارفين المعاناة كويس</p>
+      </div>
+      
+      <div class="features-grid">
+        <div class="feature-card gsap-reveal">
+          <div class="feature-icon feature-icon-accent">🛡️</div>
+          <h3>أصحاب شقق متوثقين 100%</h3>
+          <p>كل صاحب شقة بيعدّي على تحقق حقيقي — بطاقة، عقد ملكية، وفاتورة مرافق. يعني هتتعامل مع ناس حقيقية مش أكونتات وهمية.</p>
+        </div>
+        
+        <div class="feature-card gsap-reveal">
+          <div class="feature-icon feature-icon-primary">🗺️</div>
+          <h3>خريطة ذكية — شوف اللي جنبك</h3>
+          <p>دوّر على الشقق اللي حوالين جامعتك على الخريطة لايف. فلتر بالسعر، المسافة، نوع السكن، وحتى ولاد أو بنات.</p>
+        </div>
+        
+        <div class="feature-card gsap-reveal">
+          <div class="feature-icon feature-icon-warning">💰</div>
+          <h3>فلوسك في أمان (Escrow)</h3>
+          <p>فلوسك بتتحط في حساب وسيط لحد ما تشوف الشقة وتتأكد. صاحب الشقة مش بيقبض غير لما تأكد إنك وصلت وموافق.</p>
+        </div>
+        
+        <div class="feature-card gsap-reveal">
+          <div class="feature-icon feature-icon-danger">🎓</div>
+          <h3>للطلبة بس — وده ميزة</h3>
+          <p>بس الطلبة اللي معاهم كارنيه جامعي فعّال من BUC أو ERU هما اللي يقدروا يحجزوا. كده كلنا في بيئة مضمونة.</p>
+        </div>
+        
+        <div class="feature-card gsap-reveal">
+          <div class="feature-icon feature-icon-accent">📝</div>
+          <h3>عقود رقمية — خلاص بقى كلام</h3>
+          <p>عقود إيجار ديجيتال بتوقيع إلكتروني. حقوقك محمية — مفيش تاني كلام في الهوا واتفاقات شفوية.</p>
+        </div>
+        
+        <div class="feature-card gsap-reveal">
+          <div class="feature-icon feature-icon-primary">⭐</div>
+          <h3>ريفيوهات من الآخر</h3>
+          <p>التقييمات بتظهر بس بعد حجز حقيقي. ونظام ثنائي — الطالب بيقيّم المالك والمالك بيقيّم الطالب. عدل!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="section" id="how-it-works">
+      <div class="section-header gsap-reveal">
+        <div class="section-badge">🔑 إزاي الموضوع بيمشي؟</div>
+        <h2 class="section-title">من السيرش للمفتاح في 4 خطوات</h2>
+        <p class="section-subtitle">بروسس بسيطة وآمنة — محدش بيضحك على حد</p>
+      </div>
+      
+      <div class="trust-steps">
+        <div class="trust-step gsap-reveal">
+          <div class="trust-step-num">1</div>
+          <h4>سجّل وأثبت إنك طالب</h4>
+          <p>سجّل بإيميلك الجامعي وارفع صورة الكارنيه. التحقق بيتم في أقل من 24 ساعة.</p>
+        </div>
+        <div class="trust-step gsap-reveal">
+          <div class="trust-step-num">2</div>
+          <h4>دوّر وقارن</h4>
+          <p>استخدم الخريطة الذكية والفلاتر عشان تلاقي السكن اللي يناسبك جنب جامعتك.</p>
+        </div>
+        <div class="trust-step gsap-reveal">
+          <div class="trust-step-num">3</div>
+          <h4>احجز وادفع — فلوسك محمية</h4>
+          <p>ابعت طلب حجز لصاحب الشقة. لما يوافق، ادفع من خلال المنصة — فلوسك في Escrow.</p>
+        </div>
+        <div class="trust-step gsap-reveal">
+          <div class="trust-step-num">4</div>
+          <h4>انقل وقيّم</h4>
+          <p>استلم المفاتيح وأكد وصولك. بعد 14 يوم، شارك تقييمك عشان تساعد زمايلك الجايين.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section" style="text-align: center; padding-bottom: 120px;">
+      <div class="section-header gsap-reveal">
+        <div class="section-badge">🚀 يلا نبدأ</div>
+        <h2 class="section-title">جاهز تلاقي مكانك؟</h2>
+        <p class="section-subtitle">انضم لأكتر من 2,800 طالب لاقوا سكنهم بأمان عن طريق سكن</p>
+      </div>
+      <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+        <button class="btn btn-accent btn-lg" onclick="showPage('discover')">🔍 دور على سكن</button>
+        <button class="btn btn-primary btn-lg" onclick="openModal('auth-modal')" data-role="host-only">🏠 سجّل شقتك</button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="nav-logo" style="margin-bottom: 8px;">
+            <img src="/sakan-logo.svg" alt="Sakan Logo" class="brand-logo-img" />
+          </div>
+          <p>أول منصة سكن طلابي في بدر. بنوصل الطلبة بشقق متوثقة بأمان وشفافية كاملة.</p>
+        </div>
+        <div class="footer-col">
+          <h4>المنصة</h4>
+          <ul>
+            <li><a href="#" onclick="showPage('discover')">دور على سكن</a></li>
+            <li><a href="#" onclick="showPage('dashboard')">لوحة المالك</a></li>
+            <li><a href="#">الأسعار</a></li>
+            <li><a href="#">إزاي بيشتغل</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>محتاج مساعدة؟</h4>
+          <ul>
+            <li><a href="#">مركز المساعدة</a></li>
+            <li><a href="#">الشروط والأحكام</a></li>
+            <li><a href="#">سياسة الخصوصية</a></li>
+            <li><a href="#">كلمنا</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>الجامعات</h4>
+          <ul>
+            <li><a href="#">جامعة بدر BUC</a></li>
+            <li><a href="#">المصرية الروسية ERU</a></li>
+            <li><a href="#">مدينة بدر</a></li>
+            <li><a href="#">مدينة الشروق</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 سكن (Sakan) — جميع الحقوق محفوظة</span>
+        <span>Designed & Developed by Khalid Mohamed</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       PAGE 2: DISCOVER / SEARCH
+       ══════════════════════════════════════════════════════════════ -->
+  <div class="page" id="page-discover">
+    <div class="discover-layout">
+      <!-- Sidebar Filters -->
+      <aside class="discover-sidebar" id="filter-sidebar">
+        <div class="discover-sidebar-header">
+          <h2>🔍 فلتر وظبّط</h2>
+          <button class="btn btn-ghost btn-sm" onclick="resetFilters()">امسح الكل</button>
+        </div>
+
+        <!-- University Filter -->
+        <div class="filter-group">
+          <label class="filter-label">الجامعة</label>
+          <div class="filter-chips">
+            <button class="filter-chip selected" onclick="toggleChip(this)">BUC — جامعة بدر</button>
+            <button class="filter-chip" onclick="toggleChip(this)">ERU — المصرية الروسية</button>
+          </div>
+        </div>
+
+        <!-- Room Type -->
+        <div class="filter-group">
+          <label class="filter-label">نوع السكن</label>
+          <div class="toggle-group">
+            <button class="toggle-option active" onclick="setToggle(this)">الكل</button>
+            <button class="toggle-option" onclick="setToggle(this)">فردي</button>
+            <button class="toggle-option" onclick="setToggle(this)">مشترك</button>
+            <button class="toggle-option" onclick="setToggle(this)">شقة</button>
+            <button class="toggle-option" onclick="setToggle(this)">استوديو</button>
+          </div>
+        </div>
+
+        <!-- Budget -->
+        <div class="filter-group">
+          <label class="filter-label">البادجت الشهري</label>
+          <div class="range-slider">
+            <input type="range" min="500" max="10000" value="10000" step="250" id="budget-slider" oninput="updateBudget(this.value)" />
+          </div>
+          <div class="range-value">
+            <span>500 EGP</span>
+            <span id="budget-display"><strong>10,000 EGP</strong></span>
+            <span>10,000 EGP</span>
+          </div>
+        </div>
+
+        <!-- Distance -->
+        <div class="filter-group">
+          <label class="filter-label">قد إيه بعيد عن الجامعة</label>
+          <div class="filter-chips">
+            <button class="filter-chip" onclick="toggleChip(this)">&lt; 1 km</button>
+            <button class="filter-chip" onclick="toggleChip(this)">&lt; 2 km</button>
+            <button class="filter-chip" onclick="toggleChip(this)">&lt; 5 km</button>
+            <button class="filter-chip selected" onclick="toggleChip(this)">أي مسافة</button>
+          </div>
+        </div>
+
+        <!-- Gender (shared) -->
+        <div class="filter-group">
+          <label class="filter-label">الجنس (للمشترك)</label>
+          <div class="filter-chips">
+            <button class="filter-chip" onclick="toggleChip(this)">شباب</button>
+            <button class="filter-chip" onclick="toggleChip(this)">بنات</button>
+            <button class="filter-chip selected" onclick="toggleChip(this)">مختلط</button>
+          </div>
+        </div>
+
+        <!-- Furnished -->
+        <div class="filter-group">
+          <label class="filter-label">الفرش</label>
+          <div class="toggle-group">
+            <button class="toggle-option active" onclick="setToggle(this)">الكل</button>
+            <button class="toggle-option" onclick="setToggle(this)">مفروش</button>
+            <button class="toggle-option" onclick="setToggle(this)">فارغ</button>
+          </div>
+        </div>
+
+        <!-- Amenities -->
+        <div class="filter-group">
+          <label class="filter-label">إيه الموجود</label>
+          <div class="filter-chips">
+            <button class="filter-chip" onclick="toggleChip(this)">📶 WiFi</button>
+            <button class="filter-chip" onclick="toggleChip(this)">❄️ تكييف</button>
+            <button class="filter-chip" onclick="toggleChip(this)">🅿️ موقف</button>
+            <button class="filter-chip" onclick="toggleChip(this)">🍳 مطبخ</button>
+            <button class="filter-chip" onclick="toggleChip(this)">👕 غسالة</button>
+          </div>
+        </div>
+
+        <!-- Verified Only -->
+        <div class="filter-group">
+          <label class="filter-label">أوبشنز زيادة</label>
+          <div class="filter-chips">
+            <button class="filter-chip selected" onclick="toggleChip(this)">✅ موثّق بس</button>
+            <button class="filter-chip" onclick="toggleChip(this)">⚡ حجز فوري</button>
+          </div>
+        </div>
+
+        <button class="btn btn-accent w-full mt-6" onclick="applyFilters()">
+          ✅ طبّق الفلاتر
+        </button>
+      </aside>
+
+      <!-- Map + Results -->
+      <div class="discover-main">
+        <!-- Results Header -->
+        <div class="discover-header">
+          <div class="results-count">لقينالك <strong>24</strong> مكان في مدينة بدر</div>
+          <div class="discover-header-actions">
+            <button class="btn btn-ghost btn-sm discover-view-btn active" id="btn-view-map" onclick="setView('map')">🗺️ خريطة</button>
+            <button class="btn btn-ghost btn-sm discover-view-btn" id="btn-view-list" onclick="setView('list')">📋 ليستة</button>
+            <button class="btn btn-outline btn-sm mobile-filter-btn" onclick="toggleFilterSidebar()" id="mobile-filter-btn">🔍 فلاتر</button>
+          </div>
+        </div>
+        
+        <!-- Map View (Google Maps) -->
+        <div class="discover-map" id="view-map" style="flex: 1; position: relative; min-height: 400px;">
+          <div id="google-map-container" style="width: 100%; height: 100%; border-radius: var(--radius-lg);"></div>
+          <!-- Dynamic info popup -->
+          <div class="map-info-popup" id="map-info-popup"></div>
+        </div>
+
+        <!-- List View (hidden by default) -->
+        <div class="discover-results hidden" id="view-list">
+          <div class="results-grid" id="results-grid">
+            <!-- Cards populated by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       PAGE 3: LISTING DETAIL
+       ══════════════════════════════════════════════════════════════ -->
+  <div class="page" id="page-detail">
+    <div class="detail-page">
+      <!-- Back Button -->
+      <div class="detail-back-bar">
+        <button class="btn btn-ghost" onclick="history.back ? showPage('discover') : showPage('landing')">
+          → رجوع للنتايج
+        </button>
+      </div>
+      <!-- Gallery -->
+      <div class="detail-gallery">
+        <div class="detail-gallery-main" style="background: linear-gradient(135deg, #F5E6CA, #E8D5B0); display: flex; align-items: center; justify-content: center; font-size: 3rem;">🏢</div>
+        <div class="detail-gallery-thumb" style="background: linear-gradient(135deg, #D5F5E3, #A3E4D7); display: flex; align-items: center; justify-content: center; font-size: 2rem;">🛋️</div>
+        <div class="detail-gallery-thumb" style="background: linear-gradient(135deg, #D6EAF8, #AED6F1); display: flex; align-items: center; justify-content: center; font-size: 2rem;">🍳</div>
+        <div class="detail-gallery-thumb" style="background: linear-gradient(135deg, #FADBD8, #F5B7B1); display: flex; align-items: center; justify-content: center; font-size: 2rem;">🛏️</div>
+        <div class="detail-gallery-thumb" style="background: linear-gradient(135deg, #E8DAEF, #D2B4DE); border-radius: 0 0 var(--radius-lg) 0; display: flex; align-items: center; justify-content: center; font-size: 2rem;">📸 +5</div>
+      </div>
+
+      <!-- Content -->
+      <div class="detail-content">
+        <div class="detail-info">
+          <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+            <span class="badge badge-verified pulse">✅ Verified</span>
+            <span class="badge badge-superhost">⭐ Superhost</span>
+          </div>
+          
+          <h1>شقة مفروشة بالكامل — الحي الأول، بدر</h1>
+          <div class="detail-location">📍 الحي الأول، مدينة بدر — 5 دقايق مشي من BUC</div>
+          
+          <div class="detail-highlights">
+            <div class="detail-highlight">
+              <div class="detail-highlight-icon">🏠</div>
+              <div>
+                <div class="detail-highlight-text">شقة كاملة</div>
+                <div class="detail-highlight-sub">2 أوض + صالة</div>
+              </div>
+            </div>
+            <div class="detail-highlight">
+              <div class="detail-highlight-icon">📐</div>
+              <div>
+                <div class="detail-highlight-text">90 م²</div>
+                <div class="detail-highlight-sub">مساحة مريحة</div>
+              </div>
+            </div>
+            <div class="detail-highlight">
+              <div class="detail-highlight-icon">🪑</div>
+              <div>
+                <div class="detail-highlight-text">مفروشة بالكامل</div>
+                <div class="detail-highlight-sub">جاهزة تنقل فيها</div>
+              </div>
+            </div>
+            <div class="detail-highlight">
+              <div class="detail-highlight-icon">⏱️</div>
+              <div>
+                <div class="detail-highlight-text">5 دقايق</div>
+                <div class="detail-highlight-sub">مشي من BUC</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-section">
+            <h3>📝 عن الشقة</h3>
+            <p>شقة مفروشة بالكامل في الحي الأول ببدر، على بُعد 5 دقايق مشي من كامبس BUC الرئيسي. أوضتين نوم وصالة ومطبخ مجهز وحمام. كل الأساسيات موجودة — تكييف مركزي، نت سريع، غسالة أوتوماتيك، وسخان. الدور الرابع ومعاه أسانسير. العمارة فيها سكيوريتي 24/7.</p>
+          </div>
+
+          <div class="detail-section">
+            <h3>✨ إيه الموجود</h3>
+            <div class="amenities-grid">
+              <div class="amenity-item"><span class="icon">📶</span> نت سريع WiFi</div>
+              <div class="amenity-item"><span class="icon">❄️</span> تكييف مركزي</div>
+              <div class="amenity-item"><span class="icon">🍳</span> مطبخ مجهز</div>
+              <div class="amenity-item"><span class="icon">👕</span> غسالة أوتوماتيك</div>
+              <div class="amenity-item"><span class="icon">🔥</span> سخان</div>
+              <div class="amenity-item"><span class="icon">🛗</span> أسانسير</div>
+              <div class="amenity-item"><span class="icon">🔒</span> سكيوريتي 24/7</div>
+              <div class="amenity-item"><span class="icon">🅿️</span> باركينج</div>
+            </div>
+          </div>
+
+          <div class="detail-section">
+            <h3>📋 قوانين المكان</h3>
+            <div class="amenities-grid">
+              <div class="amenity-item"><span class="icon">🚭</span> ممنوع التدخين جوه</div>
+              <div class="amenity-item"><span class="icon">🐾</span> ممنوع الحيوانات</div>
+              <div class="amenity-item"><span class="icon">🤫</span> هدوء بعد 11 بالليل</div>
+              <div class="amenity-item"><span class="icon">👥</span> ماكس 3 ساكنين</div>
+            </div>
+          </div>
+
+          <!-- Reviews -->
+          <div class="detail-section">
+            <h3>⭐ الريفيوهات <span style="font-family: var(--font-english); font-weight: 400; color: var(--color-text-tertiary);">(4.8 — 23 ريفيو)</span></h3>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px;">
+              <div style="display: flex; justify-content: space-between; font-size: 14px;"><span>النضافة</span><span style="font-family: var(--font-english); font-weight: 700;">4.9 ⭐</span></div>
+              <div style="display: flex; justify-content: space-between; font-size: 14px;"><span>زي ما اتقال</span><span style="font-family: var(--font-english); font-weight: 700;">4.8 ⭐</span></div>
+              <div style="display: flex; justify-content: space-between; font-size: 14px;"><span>التواصل</span><span style="font-family: var(--font-english); font-weight: 700;">5.0 ⭐</span></div>
+              <div style="display: flex; justify-content: space-between; font-size: 14px;"><span>الموقع</span><span style="font-family: var(--font-english); font-weight: 700;">4.9 ⭐</span></div>
+              <div style="display: flex; justify-content: space-between; font-size: 14px;"><span>يستاهل فلوسه؟</span><span style="font-family: var(--font-english); font-weight: 700;">4.5 ⭐</span></div>
+            </div>
+
+            <!-- Sample Reviews -->
+            <div style="border: 1px solid var(--color-border-light); border-radius: var(--radius-lg); padding: 16px; margin-bottom: 12px;">
+              <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+                <div style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #1ABC9C, #17A589); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700;">أ</div>
+                <div>
+                  <div style="font-weight: 600; font-size: 14px;">أحمد محمد <span class="badge badge-verified" style="font-size: 10px;">✅ طالب BUC</span></div>
+                  <div style="font-size: 12px; color: var(--color-text-tertiary);">مارس 2026 · ⭐⭐⭐⭐⭐</div>
+                </div>
+              </div>
+              <p style="font-size: 14px; color: var(--color-text-secondary); line-height: 1.8;">الشقة تحفة ونضيفة أوي. صاحب الشقة متعاون جدًا وكل حاجة زي ما كانت في الوصف بالظبط. المكان قريب أوي من الجامعة — وفرت وقت ومصاريف مواصلات كتير.</p>
+            </div>
+            <div style="border: 1px solid var(--color-border-light); border-radius: var(--radius-lg); padding: 16px;">
+              <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+                <div style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #1B4F72, #2E86C1); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700;">س</div>
+                <div>
+                  <div style="font-weight: 600; font-size: 14px;">سارة عبد الرحمن <span class="badge badge-verified" style="font-size: 10px;">✅ طالبة ERU</span></div>
+                  <div style="font-size: 12px; color: var(--color-text-tertiary);">فبراير 2026 · ⭐⭐⭐⭐⭐</div>
+                </div>
+              </div>
+              <p style="font-size: 14px; color: var(--color-text-secondary); line-height: 1.8;">تجربة ممتازة والله! السكن مريح والمنطقة آمنة. نظام الدفع من خلال المنصة وفّر عليا قلق كبير. أنصح أي حد بيدور على سكن في بدر يجرب سكن.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Booking Sidebar -->
+        <div class="booking-sidebar">
+          <div class="booking-price-header">
+            <span class="booking-price">3,500</span>
+            <span class="booking-price-unit">جنيه / الشهر</span>
+          </div>
+
+          <div class="booking-form-group">
+            <label>هتنقل إمتى؟</label>
+            <input type="date" class="booking-input" value="2026-09-01" />
+          </div>
+
+          <div class="booking-form-group">
+            <label>هتقعد قد إيه؟</label>
+            <select class="booking-input">
+              <option>شهر واحد</option>
+              <option>ترم (4 شهور)</option>
+              <option selected>سنة أكاديمية (9 شهور)</option>
+              <option>سنة كاملة (12 شهر)</option>
+            </select>
+          </div>
+
+          <div class="booking-summary">
+            <div class="booking-summary-row">
+              <span>الإيجار الشهري</span>
+              <span class="font-en">3,500 EGP</span>
+            </div>
+            <div class="booking-summary-row">
+              <span>رسوم الخدمة (3%)</span>
+              <span class="font-en">105 EGP</span>
+            </div>
+            <div class="booking-summary-row">
+              <span>تأمين (بيترجعلك)</span>
+              <span class="font-en">3,500 EGP</span>
+            </div>
+            <div class="booking-summary-total">
+              <span>إجمالي أول شهر</span>
+              <span class="font-en">7,105 EGP</span>
+            </div>
+          </div>
+
+          <button class="btn btn-accent btn-lg booking-submit" onclick="openModal('auth-modal')">
+            🔒 احجز دلوقتي — فلوسك في أمان
+          </button>
+          <p style="text-align: center; font-size: 12px; color: var(--color-text-tertiary); margin-top: 8px;">
+            🛡️ فلوسك في حساب Escrow لحد ما تأكد وصولك
+          </p>
+
+      <!-- Mobile Booking CTA (fixed bottom) -->
+      <div class="mobile-booking-cta">
+        <div class="mobile-booking-price">
+          <span class="font-en" style="font-weight: 800; font-size: 18px; color: var(--color-primary);">3,500</span>
+          <span style="font-size: 12px; color: var(--color-text-tertiary);">جنيه/شهر</span>
+        </div>
+        <button class="btn btn-accent" onclick="openModal('auth-modal')">🔒 احجز دلوقتي</button>
+      </div>
+
+          <div class="host-card-mini">
+            <div class="host-avatar">م</div>
+            <div class="host-info">
+              <div class="host-name">محمد إبراهيم <span style="color: var(--color-accent);">✅</span> <span style="color: var(--color-warning);">⭐</span></div>
+              <div class="host-meta">Superhost · بيرد في 98% من الوقت · معانا من 2025</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       PAGE 4: HOST DASHBOARD
+       ══════════════════════════════════════════════════════════════ -->
+  <div class="page" id="page-dashboard">
+    <div class="dashboard-layout">
+      <!-- Sidebar Nav -->
+      <nav class="dashboard-nav">
+        <div style="display: flex; align-items: center; gap: 12px; padding: 0 12px; margin-bottom: 24px;">
+          <div class="host-avatar" style="width: 44px; height: 44px;">خ</div>
+          <div>
+            <div style="font-weight: 700; font-size: 14px;">خالد محمد</div>
+            <div style="font-size: 12px; color: var(--color-accent);">✅ Verified Host</div>
+          </div>
+        </div>
+
+        <div class="dashboard-nav-section">
+          <div class="dashboard-nav-section-title">الرئيسية</div>
+          <button class="dashboard-nav-item active" onclick="setDashTab(this, 'dash-overview')">
+            <span class="icon">📊</span> نظرة عامة
+          </button>
+          <button class="dashboard-nav-item" onclick="setDashTab(this, 'dash-bookings')">
+            <span class="icon">📋</span> طلبات الحجز
+            <span class="count">3</span>
+          </button>
+        </div>
+
+        <div class="dashboard-nav-section">
+          <div class="dashboard-nav-section-title">شققك</div>
+          <button class="dashboard-nav-item" onclick="setDashTab(this, 'dash-listings')">
+            <span class="icon">🏠</span> شققي
+          </button>
+          <button class="dashboard-nav-item" onclick="setDashTab(this, 'dash-calendar')">
+            <span class="icon">📅</span> التقويم
+          </button>
+        </div>
+
+        <div class="dashboard-nav-section">
+          <div class="dashboard-nav-section-title">الفلوس</div>
+          <button class="dashboard-nav-item" onclick="setDashTab(this, 'dash-earnings')">
+            <span class="icon">💰</span> الأرباح
+          </button>
+        </div>
+
+        <div class="dashboard-nav-section">
+          <div class="dashboard-nav-section-title">التواصل</div>
+          <button class="dashboard-nav-item" onclick="setDashTab(this, 'dash-messages')">
+            <span class="icon">💬</span> الرسائل
+            <span class="count">5</span>
+          </button>
+          <button class="dashboard-nav-item">
+            <span class="icon">⭐</span> التقييمات
+          </button>
+        </div>
+
+        <div class="dashboard-nav-section">
+          <div class="dashboard-nav-section-title">الإعدادات</div>
+          <button class="dashboard-nav-item">
+            <span class="icon">⚙️</span> إعدادات حسابك
+          </button>
+          <button class="dashboard-nav-item">
+            <span class="icon">🏦</span> طرق الدفع
+          </button>
+        </div>
+      </nav>
+
+      <!-- Main Content -->
+      <div class="dashboard-main">
+        
+        <!-- Tab: Overview -->
+        <div id="dash-overview">
+          <div class="dashboard-header">
+            <div>
+              <h1 class="dashboard-title">أهلاً يا خالد 👋</h1>
+              <p class="dashboard-subtitle">ده ملخص شققك الشهر ده</p>
+            </div>
+            <button class="btn btn-accent" onclick="showPage('discover')">+ ضيف شقة جديدة</button>
+          </div>
+
+          <!-- Stats -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-card-header">
+                <div class="stat-card-icon" style="background: var(--color-accent-ghost); color: var(--color-accent);">💰</div>
+                <span class="stat-card-trend up">+23%</span>
+              </div>
+              <div class="stat-card-value">12,450</div>
+              <div class="stat-card-label">دخل الشهر ده (EGP)</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-header">
+                <div class="stat-card-icon" style="background: var(--color-primary-ghost); color: var(--color-primary);">📋</div>
+                <span class="stat-card-trend up">+5</span>
+              </div>
+              <div class="stat-card-value">18</div>
+              <div class="stat-card-label">إجمالي الحجوزات</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-header">
+                <div class="stat-card-icon" style="background: var(--color-warning-ghost); color: var(--color-warning);">👁️</div>
+                <span class="stat-card-trend up">+12%</span>
+              </div>
+              <div class="stat-card-value">847</div>
+              <div class="stat-card-label">مشاهدات الشهر ده</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-header">
+                <div class="stat-card-icon" style="background: rgba(39,174,96,0.1); color: var(--color-success);">⭐</div>
+              </div>
+              <div class="stat-card-value">4.8</div>
+              <div class="stat-card-label">التقييم العام</div>
+            </div>
+          </div>
+
+          <!-- Recent Bookings Table -->
+          <div class="data-table">
+            <div class="data-table-header">
+              <h3>📋 آخر طلبات الحجز</h3>
+              <button class="btn btn-ghost btn-sm">شوف الكل →</button>
+            </div>
+            <div class="table-row table-row-head">
+              <div>الطالب</div>
+              <div>الشقة</div>
+              <div>التاريخ</div>
+              <div>الحالة</div>
+              <div>إجراءات</div>
+            </div>
+            <div class="table-row">
+              <div class="table-user">
+                <div class="table-avatar">أ</div>
+                <div>
+                  <div class="table-user-name">أحمد علي</div>
+                  <div class="table-user-sub">BUC — سنة 3 ✅</div>
+                </div>
+              </div>
+              <div style="font-size: 14px;">شقة الحي الأول</div>
+              <div class="font-en text-sm">Sep 1, 2026</div>
+              <div><span class="status-pill status-pending">⏳ في الانتظار</span></div>
+              <div class="table-actions">
+                <button class="btn btn-accent btn-sm">قبول</button>
+                <button class="btn btn-ghost btn-sm" style="color: var(--color-danger);">رفض</button>
+              </div>
+            </div>
+            <div class="table-row">
+              <div class="table-user">
+                <div class="table-avatar">ن</div>
+                <div>
+                  <div class="table-user-name">نور حسن</div>
+                  <div class="table-user-sub">ERU — سنة 2 ✅</div>
+                </div>
+              </div>
+              <div style="font-size: 14px;">غرفة مشتركة — الحي الثاني</div>
+              <div class="font-en text-sm">Sep 5, 2026</div>
+              <div><span class="status-pill status-pending">⏳ في الانتظار</span></div>
+              <div class="table-actions">
+                <button class="btn btn-accent btn-sm">قبول</button>
+                <button class="btn btn-ghost btn-sm" style="color: var(--color-danger);">رفض</button>
+              </div>
+            </div>
+            <div class="table-row">
+              <div class="table-user">
+                <div class="table-avatar">م</div>
+                <div>
+                  <div class="table-user-name">مريم سعيد</div>
+                  <div class="table-user-sub">BUC — سنة 4 ✅</div>
+                </div>
+              </div>
+              <div style="font-size: 14px;">شقة الحي الأول</div>
+              <div class="font-en text-sm">Aug 28, 2026</div>
+              <div><span class="status-pill status-confirmed">✅ مؤكد</span></div>
+              <div class="table-actions">
+                <button class="btn btn-ghost btn-sm">تفاصيل</button>
+              </div>
+            </div>
+            <div class="table-row">
+              <div class="table-user">
+                <div class="table-avatar">ع</div>
+                <div>
+                  <div class="table-user-name">عمر خالد</div>
+                  <div class="table-user-sub">ERU — سنة 1 ✅</div>
+                </div>
+              </div>
+              <div style="font-size: 14px;">استوديو — شارع الجامعة</div>
+              <div class="font-en text-sm">Aug 20, 2026</div>
+              <div><span class="status-pill status-confirmed">✅ مؤكد</span></div>
+              <div class="table-actions">
+                <button class="btn btn-ghost btn-sm">تفاصيل</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Calendar Preview -->
+          <div class="calendar-wrapper mt-8">
+            <div class="calendar-header">
+              <button class="btn btn-ghost btn-icon">→</button>
+              <span class="calendar-month">سبتمبر 2026</span>
+              <button class="btn btn-ghost btn-icon">←</button>
+            </div>
+            <div class="calendar-grid">
+              <div class="calendar-day-header">سبت</div>
+              <div class="calendar-day-header">أحد</div>
+              <div class="calendar-day-header">اثن</div>
+              <div class="calendar-day-header">ثلا</div>
+              <div class="calendar-day-header">أرب</div>
+              <div class="calendar-day-header">خمي</div>
+              <div class="calendar-day-header">جمع</div>
+              
+              <div class="calendar-day"></div>
+              <div class="calendar-day"></div>
+              <div class="calendar-day available">1</div>
+              <div class="calendar-day available">2</div>
+              <div class="calendar-day available">3</div>
+              <div class="calendar-day booked">4</div>
+              <div class="calendar-day booked">5</div>
+              
+              <div class="calendar-day booked">6</div>
+              <div class="calendar-day booked">7</div>
+              <div class="calendar-day booked">8</div>
+              <div class="calendar-day booked">9</div>
+              <div class="calendar-day booked">10</div>
+              <div class="calendar-day available">11</div>
+              <div class="calendar-day available">12</div>
+              
+              <div class="calendar-day available">13</div>
+              <div class="calendar-day available">14</div>
+              <div class="calendar-day available">15</div>
+              <div class="calendar-day blocked">16</div>
+              <div class="calendar-day today">17</div>
+              <div class="calendar-day available">18</div>
+              <div class="calendar-day available">19</div>
+              
+              <div class="calendar-day available">20</div>
+              <div class="calendar-day booked">21</div>
+              <div class="calendar-day booked">22</div>
+              <div class="calendar-day booked">23</div>
+              <div class="calendar-day available">24</div>
+              <div class="calendar-day available">25</div>
+              <div class="calendar-day available">26</div>
+              
+              <div class="calendar-day available">27</div>
+              <div class="calendar-day available">28</div>
+              <div class="calendar-day blocked">29</div>
+              <div class="calendar-day available">30</div>
+              <div class="calendar-day"></div>
+              <div class="calendar-day"></div>
+              <div class="calendar-day"></div>
+            </div>
+            <div style="display: flex; gap: 16px; margin-top: 16px; font-size: 12px; color: var(--color-text-tertiary);">
+              <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 12px; height: 12px; border-radius: 3px; background: rgba(39,174,96,0.08); border: 1px solid rgba(39,174,96,0.3);"></span> متاح</span>
+              <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 12px; height: 12px; border-radius: 3px; background: var(--color-primary-ghost); border: 1px solid rgba(27,79,114,0.3);"></span> محجوز</span>
+              <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 12px; height: 12px; border-radius: 3px; background: var(--color-surface-hover);"></span> محظور</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       PAGE 5: ADMIN SUPERUSER BACKOFFICE (Hidden — Ctrl+Shift+A)
+       ══════════════════════════════════════════════════════════════ -->
+  <div class="page" id="page-admin">
+    <div class="admin-layout">
+      <!-- Admin Sidebar -->
+      <nav class="admin-sidebar">
+        <div class="admin-sidebar-profile">
+          <div class="admin-avatar">🛡️</div>
+          <div>
+            <div class="admin-name">مدير النظام</div>
+            <span class="admin-badge">SUPERUSER</span>
+          </div>
+        </div>
+
+        <div class="admin-nav-section">
+          <button class="admin-nav-item active" onclick="setAdminTab(this, 'admin-overview')">
+            <span class="icon">📊</span> نظرة عامة
+          </button>
+          <button class="admin-nav-item" onclick="setAdminTab(this, 'admin-approvals')">
+            <span class="icon">✅</span> الموافقات
+            <span class="admin-count" id="admin-approvals-count">4</span>
+          </button>
+          <button class="admin-nav-item" onclick="setAdminTab(this, 'admin-ledger')">
+            <span class="icon">💰</span> دفتر الحسابات
+          </button>
+          <button class="admin-nav-item" onclick="setAdminTab(this, 'admin-users')">
+            <span class="icon">👥</span> المستخدمين
+          </button>
+        </div>
+
+        <div class="admin-system-status">
+          <div class="admin-status-dot"></div>
+          <span>النظام يعمل بشكل طبيعي</span>
+        </div>
+      </nav>
+
+      <!-- Admin Main Content -->
+      <div class="admin-main">
+
+        <!-- Tab: Overview (Platform Metrics) -->
+        <div id="admin-overview" class="admin-tab active">
+          <div class="admin-header">
+            <div>
+              <h1 class="admin-title">لوحة الإدارة 🛡️</h1>
+              <p class="admin-subtitle">ملخص أداء المنصة — تحديث لحظي</p>
+            </div>
+          </div>
+
+          <div class="admin-stats-grid" id="admin-stats-grid">
+            <div class="admin-stat-card stat-accent">
+              <div class="admin-stat-icon">🎓</div>
+              <div class="admin-stat-value" id="metric-students">2,847</div>
+              <div class="admin-stat-label">طالب نشط</div>
+            </div>
+            <div class="admin-stat-card stat-primary">
+              <div class="admin-stat-icon">🏠</div>
+              <div class="admin-stat-value" id="metric-hosts">156</div>
+              <div class="admin-stat-label">مالك مسجّل</div>
+            </div>
+            <div class="admin-stat-card stat-success">
+              <div class="admin-stat-icon">🛏️</div>
+              <div class="admin-stat-value" id="metric-occupied">18</div>
+              <div class="admin-stat-label">غرفة مشغولة</div>
+              <div class="admin-stat-sub font-en" id="metric-occupancy">75% نسبة إشغال</div>
+            </div>
+            <div class="admin-stat-card stat-warning">
+              <div class="admin-stat-icon">💰</div>
+              <div class="admin-stat-value font-en" id="metric-revenue">42,650</div>
+              <div class="admin-stat-label">إيراد الشهر (EGP)</div>
+            </div>
+            <div class="admin-stat-card stat-danger">
+              <div class="admin-stat-icon">⏳</div>
+              <div class="admin-stat-value" id="metric-pending">4</div>
+              <div class="admin-stat-label">موافقات معلّقة</div>
+            </div>
+            <div class="admin-stat-card stat-escrow">
+              <div class="admin-stat-icon">🔒</div>
+              <div class="admin-stat-value font-en" id="metric-escrow">12,180</div>
+              <div class="admin-stat-label">رصيد Escrow (EGP)</div>
+            </div>
+          </div>
+
+          <!-- Recent Activity -->
+          <div class="admin-section">
+            <h3>📋 آخر النشاطات</h3>
+            <div class="admin-activity-feed">
+              <div class="admin-activity-item">
+                <span class="admin-activity-icon">🆕</span>
+                <div class="admin-activity-text">
+                  <strong>محمود أحمد</strong> قدّم طلب تسجيل كـ مالك جديد
+                  <span class="admin-activity-time font-en">منذ 3 ساعات</span>
+                </div>
+              </div>
+              <div class="admin-activity-item">
+                <span class="admin-activity-icon">💰</span>
+                <div class="admin-activity-text">
+                  <strong>مريم سعيد</strong> دفعت 7,105 EGP — محجوز في Escrow
+                  <span class="admin-activity-time font-en">منذ 8 ساعات</span>
+                </div>
+              </div>
+              <div class="admin-activity-item">
+                <span class="admin-activity-icon">✅</span>
+                <div class="admin-activity-text">
+                  <strong>سارة عبد الرحمن</strong> أكدت وصولها — تم تحرير 5,684 EGP للمالك
+                  <span class="admin-activity-time font-en">منذ يومين</span>
+                </div>
+              </div>
+              <div class="admin-activity-item">
+                <span class="admin-activity-icon">🏠</span>
+                <div class="admin-activity-text">
+                  <strong>عبد الله سمير</strong> أضاف شقة جديدة — في انتظار المراجعة
+                  <span class="admin-activity-time font-en">منذ يوم</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Approvals (KYC + Listings) -->
+        <div id="admin-approvals" class="admin-tab">
+          <div class="admin-header">
+            <div>
+              <h1 class="admin-title">الموافقات المعلّقة ✅</h1>
+              <p class="admin-subtitle">مراجعة طلبات الملاك والشقق الجديدة</p>
+            </div>
+          </div>
+
+          <!-- Host KYC Queue -->
+          <div class="admin-section">
+            <h3>🪪 طلبات تسجيل ملاك جدد</h3>
+            <div class="admin-approval-queue" id="admin-kyc-queue">
+              <div class="admin-approval-card">
+                <div class="admin-approval-header">
+                  <div class="admin-approval-avatar">م</div>
+                  <div>
+                    <div class="admin-approval-name">محمود أحمد</div>
+                    <div class="admin-approval-meta font-en">mahmoud@gmail.com · 01012345678</div>
+                  </div>
+                  <span class="status-pill status-pending">⏳ في الانتظار</span>
+                </div>
+                <div class="admin-approval-docs">
+                  <div class="admin-doc-placeholder">🪪 البطاقة الشخصية</div>
+                  <div class="admin-doc-placeholder">📋 عقد ملكية</div>
+                </div>
+                <div class="admin-approval-actions">
+                  <button class="btn btn-accent btn-sm" onclick="handleAdminAction('kyc', 'kyc-001', 'approved')">✅ قبول</button>
+                  <button class="btn btn-ghost btn-sm" style="color: var(--color-danger);" onclick="handleAdminAction('kyc', 'kyc-001', 'rejected')">❌ رفض</button>
+                  <span class="admin-approval-date font-en">قُدّم: 17 يونيو 2026</span>
+                </div>
+              </div>
+
+              <div class="admin-approval-card">
+                <div class="admin-approval-header">
+                  <div class="admin-approval-avatar" style="background: linear-gradient(135deg, var(--color-primary), #0A3D5C);">ف</div>
+                  <div>
+                    <div class="admin-approval-name">فاطمة حسين</div>
+                    <div class="admin-approval-meta font-en">fatma.h@gmail.com · 01098765432</div>
+                  </div>
+                  <span class="status-pill status-pending">⏳ في الانتظار</span>
+                </div>
+                <div class="admin-approval-docs">
+                  <div class="admin-doc-placeholder">🪪 البطاقة الشخصية</div>
+                  <div class="admin-doc-placeholder">📋 عقد إيجار</div>
+                </div>
+                <div class="admin-approval-actions">
+                  <button class="btn btn-accent btn-sm" onclick="handleAdminAction('kyc', 'kyc-002', 'approved')">✅ قبول</button>
+                  <button class="btn btn-ghost btn-sm" style="color: var(--color-danger);" onclick="handleAdminAction('kyc', 'kyc-002', 'rejected')">❌ رفض</button>
+                  <span class="admin-approval-date font-en">قُدّم: 16 يونيو 2026</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Listing Approvals Queue -->
+          <div class="admin-section">
+            <h3>🏠 شقق جديدة في انتظار المراجعة</h3>
+            <div class="admin-approval-queue" id="admin-listing-queue">
+              <div class="admin-approval-card">
+                <div class="admin-approval-header">
+                  <div class="admin-approval-avatar" style="background: linear-gradient(135deg, #F39C12, #E67E22);">🏢</div>
+                  <div>
+                    <div class="admin-approval-name">شقة جديدة — شارع المدرسة</div>
+                    <div class="admin-approval-meta">عبد الله سمير · شقة · 2,900 EGP/شهر</div>
+                  </div>
+                  <span class="status-pill status-pending">⏳ في الانتظار</span>
+                </div>
+                <div class="admin-approval-details">
+                  <span>📍 الحي الخامس — بدر</span>
+                  <span>📐 75 م²</span>
+                </div>
+                <div class="admin-approval-actions">
+                  <button class="btn btn-accent btn-sm" onclick="handleAdminAction('listing', 25, 'approved')">✅ نشر</button>
+                  <button class="btn btn-ghost btn-sm" style="color: var(--color-danger);" onclick="handleAdminAction('listing', 25, 'rejected')">❌ رفض</button>
+                  <span class="admin-approval-date font-en">قُدّم: 18 يونيو 2026</span>
+                </div>
+              </div>
+
+              <div class="admin-approval-card">
+                <div class="admin-approval-header">
+                  <div class="admin-approval-avatar" style="background: linear-gradient(135deg, #9B59B6, #8E44AD);">✨</div>
+                  <div>
+                    <div class="admin-approval-name">استوديو فاخر — جنب ERU</div>
+                    <div class="admin-approval-meta">ياسمين طارق · استوديو · 2,100 EGP/شهر</div>
+                  </div>
+                  <span class="status-pill status-pending">⏳ في الانتظار</span>
+                </div>
+                <div class="admin-approval-details">
+                  <span>📍 حي الجامعة الروسية</span>
+                  <span>📐 38 م²</span>
+                </div>
+                <div class="admin-approval-actions">
+                  <button class="btn btn-accent btn-sm" onclick="handleAdminAction('listing', 26, 'approved')">✅ نشر</button>
+                  <button class="btn btn-ghost btn-sm" style="color: var(--color-danger);" onclick="handleAdminAction('listing', 26, 'rejected')">❌ رفض</button>
+                  <span class="admin-approval-date font-en">قُدّم: 17 يونيو 2026</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Financial Ledger -->
+        <div id="admin-ledger" class="admin-tab">
+          <div class="admin-header">
+            <div>
+              <h1 class="admin-title">دفتر الحسابات 💰</h1>
+              <p class="admin-subtitle">إدارة حسابات Escrow والتحويلات المالية</p>
+            </div>
+            <div class="admin-ledger-summary">
+              <div class="admin-ledger-stat">
+                <span class="admin-ledger-stat-label">محجوز في Escrow</span>
+                <span class="admin-ledger-stat-value font-en" style="color: var(--color-warning);">12,180 EGP</span>
+              </div>
+              <div class="admin-ledger-stat">
+                <span class="admin-ledger-stat-label">تم تحريره</span>
+                <span class="admin-ledger-stat-value font-en" style="color: var(--color-success);">5,684 EGP</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="data-table">
+            <div class="data-table-header">
+              <h3>📊 سجل معاملات Escrow</h3>
+            </div>
+            <div class="table-row table-row-head">
+              <div>الحجز</div>
+              <div>الطالب</div>
+              <div>المالك</div>
+              <div>المبلغ</div>
+              <div>الحالة</div>
+              <div>إجراءات</div>
+            </div>
+
+            <div class="table-row" id="escrow-row-001">
+              <div class="text-sm font-en">BK-003</div>
+              <div class="table-user">
+                <div class="table-avatar">م</div>
+                <div><div class="table-user-name">مريم سعيد</div></div>
+              </div>
+              <div class="text-sm">خالد محمد</div>
+              <div class="font-en" style="font-weight: 700;">7,105 EGP</div>
+              <div><span class="status-pill" style="background: var(--color-warning-ghost); color: var(--color-warning);">🔒 محجوز</span></div>
+              <div class="table-actions">
+                <button class="btn btn-accent btn-sm" onclick="handleAdminAction('escrow', 'esc-001', 'released')">حرّر</button>
+                <button class="btn btn-ghost btn-sm" onclick="handleAdminAction('escrow', 'esc-001', 'refunded')">استرجع</button>
+              </div>
+            </div>
+
+            <div class="table-row" id="escrow-row-002">
+              <div class="text-sm font-en">BK-004</div>
+              <div class="table-user">
+                <div class="table-avatar">ع</div>
+                <div><div class="table-user-name">عمر خالد</div></div>
+              </div>
+              <div class="text-sm">خالد محمد</div>
+              <div class="font-en" style="font-weight: 700;">5,075 EGP</div>
+              <div><span class="status-pill" style="background: var(--color-warning-ghost); color: var(--color-warning);">🔒 محجوز</span></div>
+              <div class="table-actions">
+                <button class="btn btn-accent btn-sm" onclick="handleAdminAction('escrow', 'esc-002', 'released')">حرّر</button>
+                <button class="btn btn-ghost btn-sm" onclick="handleAdminAction('escrow', 'esc-002', 'refunded')">استرجع</button>
+              </div>
+            </div>
+
+            <div class="table-row" id="escrow-row-003">
+              <div class="text-sm font-en">BK-005</div>
+              <div class="table-user">
+                <div class="table-avatar">س</div>
+                <div><div class="table-user-name">سارة عبد الرحمن</div></div>
+              </div>
+              <div class="text-sm">محمد إبراهيم</div>
+              <div class="font-en" style="font-weight: 700;">5,684 EGP</div>
+              <div><span class="status-pill status-confirmed">✅ تم التحرير</span></div>
+              <div class="table-actions">
+                <span class="text-xs text-muted font-en">25 مايو 2026</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Users Management -->
+        <div id="admin-users" class="admin-tab">
+          <div class="admin-header">
+            <div>
+              <h1 class="admin-title">إدارة المستخدمين 👥</h1>
+              <p class="admin-subtitle">عرض وإدارة حسابات الطلاب والملاك</p>
+            </div>
+          </div>
+
+          <div class="admin-users-summary">
+            <div class="admin-user-stat">
+              <span class="admin-user-stat-num font-en">2,847</span>
+              <span>طالب</span>
+            </div>
+            <div class="admin-user-stat">
+              <span class="admin-user-stat-num font-en">156</span>
+              <span>مالك</span>
+            </div>
+            <div class="admin-user-stat">
+              <span class="admin-user-stat-num font-en">1</span>
+              <span>مدير</span>
+            </div>
+          </div>
+
+          <div class="data-table">
+            <div class="data-table-header">
+              <h3>آخر المستخدمين المسجّلين</h3>
+            </div>
+            <div class="table-row table-row-head">
+              <div>المستخدم</div>
+              <div>الدور</div>
+              <div>الجامعة</div>
+              <div>KYC</div>
+              <div>تاريخ التسجيل</div>
+            </div>
+            <div class="table-row">
+              <div class="table-user">
+                <div class="table-avatar">أ</div>
+                <div><div class="table-user-name">أحمد علي</div><div class="table-user-sub font-en">ahmed@buc.edu.eg</div></div>
+              </div>
+              <div><span class="status-pill" style="background: rgba(39,174,96,0.1); color: var(--color-accent);">🎓 طالب</span></div>
+              <div class="text-sm">BUC — سنة 3</div>
+              <div><span class="status-pill status-confirmed">✅ موثّق</span></div>
+              <div class="font-en text-sm">Jun 1, 2026</div>
+            </div>
+            <div class="table-row">
+              <div class="table-user">
+                <div class="table-avatar" style="background: linear-gradient(135deg, var(--color-primary), #0A3D5C);">خ</div>
+                <div><div class="table-user-name">خالد محمد</div><div class="table-user-sub font-en">khalid@gmail.com</div></div>
+              </div>
+              <div><span class="status-pill" style="background: var(--color-primary-ghost); color: var(--color-primary);">🏠 مالك</span></div>
+              <div class="text-sm">—</div>
+              <div><span class="status-pill status-confirmed">✅ موثّق</span></div>
+              <div class="font-en text-sm">Jan 15, 2026</div>
+            </div>
+            <div class="table-row">
+              <div class="table-user">
+                <div class="table-avatar">ن</div>
+                <div><div class="table-user-name">نور حسن</div><div class="table-user-sub font-en">nour@eru.edu.eg</div></div>
+              </div>
+              <div><span class="status-pill" style="background: rgba(39,174,96,0.1); color: var(--color-accent);">🎓 طالب</span></div>
+              <div class="text-sm">ERU — سنة 2</div>
+              <div><span class="status-pill status-confirmed">✅ موثّق</span></div>
+              <div class="font-en text-sm">Mar 20, 2026</div>
+            </div>
+            <div class="table-row">
+              <div class="table-user">
+                <div class="table-avatar">م</div>
+                <div><div class="table-user-name">محمود أحمد</div><div class="table-user-sub font-en">mahmoud@gmail.com</div></div>
+              </div>
+              <div><span class="status-pill" style="background: var(--color-primary-ghost); color: var(--color-primary);">🏠 مالك</span></div>
+              <div class="text-sm">—</div>
+              <div><span class="status-pill status-pending">⏳ قيد المراجعة</span></div>
+              <div class="font-en text-sm">Jun 17, 2026</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       AUTH MODAL — 1-Click Google OAuth (Zero Friction)
+       ══════════════════════════════════════════════════════════════ -->
+  <div class="modal-backdrop" id="auth-modal">
+    <div class="modal auth-modal-google">
+      <button class="modal-close" onclick="closeModal('auth-modal')">✕</button>
+
+      <!-- Logo & Welcome -->
+      <div class="auth-google-header">
+        <div class="auth-google-logo">🏠</div>
+        <h2 class="auth-google-title">ادخل على سكن</h2>
+        <p class="auth-google-subtitle">سجّل في ثانية واحدة وابدأ رحلتك</p>
+      </div>
+
+      <!-- 1-Click Google Button -->
+      <button class="google-auth-btn" id="btn-google-signin" onclick="signInWithGoogle()">
+        <svg class="google-icon" width="22" height="22" viewBox="0 0 18 18">
+          <path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844a4.14 4.14 0 01-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" fill="#4285F4"/>
+          <path d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 009 18z" fill="#34A853"/>
+          <path d="M3.964 10.71A5.41 5.41 0 013.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 000 9c0 1.452.348 2.827.957 4.042l3.007-2.332z" fill="#FBBC05"/>
+          <path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 00.957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z" fill="#EA4335"/>
+        </svg>
+        <span>المتابعة باستخدام Google</span>
+      </button>
+
+      <!-- Loading state (hidden by default) -->
+      <div class="auth-loading" id="auth-loading" style="display: none;">
+        <div class="auth-spinner"></div>
+        <span>جاري تسجيل الدخول...</span>
+      </div>
+
+      <!-- Trust Badges -->
+      <div class="auth-trust-row">
+        <div class="auth-trust-badge">🔒 تسجيل آمن</div>
+        <div class="auth-trust-badge">⚡ بنقرة واحدة</div>
+        <div class="auth-trust-badge">🎓 مجاني تماماً</div>
+      </div>
+
+      <p class="auth-google-terms">
+        بتسجيلك إنت موافق على <a href="#">شروط الاستخدام</a> و <a href="#">سياسة الخصوصية</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       ROLE UPGRADE MODAL — Student → Host Transition
+       ══════════════════════════════════════════════════════════════ -->
+  <div class="modal-backdrop" id="role-upgrade-modal">
+    <div class="modal auth-modal-google">
+      <button class="modal-close" onclick="closeModal('role-upgrade-modal')">✕</button>
+
+      <div class="auth-google-header">
+        <div class="auth-google-logo" style="background: linear-gradient(135deg, var(--color-primary), #0A3D5C);">🏠</div>
+        <h2 class="auth-google-title">هل أنت مالك عقار؟</h2>
+        <p class="auth-google-subtitle">هل أنت مالك عقار وتريد عرض سكنك للطلاب؟<br/>هتقدر تضيف شققك وتدير حجوزاتك من لوحة التحكم</p>
+      </div>
+
+      <div class="role-upgrade-features">
+        <div class="role-upgrade-feature">
+          <span class="role-upgrade-icon">📊</span>
+          <span>لوحة تحكم احترافية</span>
+        </div>
+        <div class="role-upgrade-feature">
+          <span class="role-upgrade-icon">🏠</span>
+          <span>أضف شققك في 4 خطوات</span>
+        </div>
+        <div class="role-upgrade-feature">
+          <span class="role-upgrade-icon">💰</span>
+          <span>تتبع إيراداتك وحجوزاتك</span>
+        </div>
+      </div>
+
+      <button class="btn btn-accent w-full btn-lg" onclick="confirmRoleUpgrade()">
+        🏠 أيوه، أنا مالك — فعّل حسابي
+      </button>
+      <button class="btn btn-ghost w-full" onclick="closeModal('role-upgrade-modal')" style="margin-top: 8px;">
+        لا، أنا طالب بدوّر على سكن
+      </button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       WIZARD MODAL — 4-Step Host Listing
+       ══════════════════════════════════════════════════════════════ -->
+  <div class="wizard-backdrop" id="wizard-modal">
+    <div class="wizard-modal">
+      <div class="wizard-header">
+        <h2>🏠 ضيف شقتك الجديدة</h2>
+        <button class="wizard-close" onclick="closeWizard()">✕</button>
+      </div>
+
+      <!-- Progress Stepper -->
+      <div class="wizard-stepper">
+        <div class="wizard-stepper-step active" data-step="1"></div>
+        <div class="wizard-stepper-step" data-step="2"></div>
+        <div class="wizard-stepper-step" data-step="3"></div>
+        <div class="wizard-stepper-step" data-step="4"></div>
+      </div>
+      <div class="wizard-stepper-labels">
+        <span class="wizard-stepper-label active">📍 الموقع</span>
+        <span class="wizard-stepper-label">💰 السعر</span>
+        <span class="wizard-stepper-label">🏠 المميزات</span>
+        <span class="wizard-stepper-label">📄 التوثيق</span>
+      </div>
+
+      <div class="wizard-body">
+        <!-- Step 1: General Info & Location -->
+        <div class="wizard-step active" data-wizard-step="1">
+          <h3>📍 معلومات عامة وموقعك</h3>
+
+          <div class="wizard-field">
+            <label>نوع السكن</label>
+            <div class="wizard-chips" id="wiz-type-chips">
+              <button class="wizard-chip" data-value="فردي" onclick="toggleWizChip(this, 'wiz-type-chips', true)">🚪 أوضة فردية</button>
+              <button class="wizard-chip" data-value="مشترك" onclick="toggleWizChip(this, 'wiz-type-chips', true)">🛏️ أوضة مشتركة</button>
+              <button class="wizard-chip" data-value="شقة" onclick="toggleWizChip(this, 'wiz-type-chips', true)">🏢 شقة كاملة</button>
+              <button class="wizard-chip" data-value="استوديو" onclick="toggleWizChip(this, 'wiz-type-chips', true)">✨ استوديو</button>
+            </div>
+          </div>
+
+          <div class="wizard-field">
+            <label>عنوان الإعلان</label>
+            <input type="text" id="wiz-title" placeholder="مثلاً: شقة مفروشة بالكامل — الحي الأول" />
+          </div>
+
+          <div class="wizard-field">
+            <label>الحي / المنطقة في مدينة بدر</label>
+            <select id="wiz-sector">
+              <option value="">اختار المنطقة...</option>
+              <option value="الحي الأول">الحي الأول</option>
+              <option value="الحي الثاني">الحي التاني</option>
+              <option value="الحي الثالث">الحي التالت</option>
+              <option value="الحي الرابع">الحي الرابع</option>
+              <option value="المنطقة السكنية">المنطقة السكنية</option>
+              <option value="وسط المدينة">وسط المدينة</option>
+              <option value="قرب ERU">قرب ERU</option>
+            </select>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="wizard-field">
+              <label>المسافة من BUC (بالكيلو)</label>
+              <input type="number" id="wiz-dist-buc" placeholder="0.5" min="0" step="0.1" />
+            </div>
+            <div class="wizard-field">
+              <label>المسافة من ERU (بالكيلو)</label>
+              <input type="number" id="wiz-dist-eru" placeholder="11" min="0" step="0.1" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Pricing & Availability -->
+        <div class="wizard-step" data-wizard-step="2">
+          <h3>💰 السعر والإتاحة</h3>
+
+          <div class="wizard-field">
+            <label>الإيجار الشهري (بالجنيه)</label>
+            <input type="number" id="wiz-price" placeholder="3500" min="500" step="100" />
+          </div>
+
+          <div class="wizard-field">
+            <label>أقل مدة إيجار</label>
+            <select id="wiz-min-stay">
+              <option value="1">شهر واحد</option>
+              <option value="3" selected>3 شهور (ترم)</option>
+              <option value="6">6 شهور (سنة دراسية)</option>
+              <option value="12">سنة كاملة</option>
+            </select>
+          </div>
+
+          <div class="wizard-field">
+            <label>متاح من تاريخ</label>
+            <input type="date" id="wiz-available-from" />
+          </div>
+
+          <div class="wizard-field">
+            <label>المساحة (م²)</label>
+            <input type="number" id="wiz-size" placeholder="90" min="10" />
+          </div>
+
+          <div class="wizard-field">
+            <label>عدد الأوض</label>
+            <select id="wiz-rooms">
+              <option value="استوديو">استوديو مفتوح</option>
+              <option value="1">أوضة واحدة</option>
+              <option value="2" selected>2 أوض</option>
+              <option value="3">3 أوض</option>
+              <option value="4+">4 أوض أو أكتر</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Step 3: Amenities & Rules -->
+        <div class="wizard-step" data-wizard-step="3">
+          <h3>🏠 المميزات وقواعد السكن</h3>
+
+          <div class="wizard-field">
+            <label>المميزات الموجودة</label>
+            <div class="wizard-chips" id="wiz-amenities">
+              <button class="wizard-chip" data-value="wifi" onclick="toggleWizChip(this, 'wiz-amenities')">📶 WiFi</button>
+              <button class="wizard-chip" data-value="ac" onclick="toggleWizChip(this, 'wiz-amenities')">❄️ تكييف</button>
+              <button class="wizard-chip" data-value="kitchen" onclick="toggleWizChip(this, 'wiz-amenities')">🍳 مطبخ</button>
+              <button class="wizard-chip" data-value="washer" onclick="toggleWizChip(this, 'wiz-amenities')">👕 غسالة</button>
+              <button class="wizard-chip" data-value="parking" onclick="toggleWizChip(this, 'wiz-amenities')">🅿️ موقف</button>
+              <button class="wizard-chip" data-value="elevator" onclick="toggleWizChip(this, 'wiz-amenities')">🛗 أسانسير</button>
+              <button class="wizard-chip" data-value="security" onclick="toggleWizChip(this, 'wiz-amenities')">🔒 أمن</button>
+              <button class="wizard-chip" data-value="balcony" onclick="toggleWizChip(this, 'wiz-amenities')">🌇 بلكونة</button>
+            </div>
+          </div>
+
+          <div class="wizard-field">
+            <label>الفرش</label>
+            <div class="wizard-chips" id="wiz-furnished">
+              <button class="wizard-chip selected" data-value="مفروش" onclick="toggleWizChip(this, 'wiz-furnished', true)">🛋️ مفروش</button>
+              <button class="wizard-chip" data-value="فارغ" onclick="toggleWizChip(this, 'wiz-furnished', true)">📦 فارغ</button>
+            </div>
+          </div>
+
+          <div class="wizard-field">
+            <label>الجنس (للسكن المشترك)</label>
+            <div class="wizard-chips" id="wiz-gender">
+              <button class="wizard-chip" data-value="شباب" onclick="toggleWizChip(this, 'wiz-gender', true)">♂️ شباب</button>
+              <button class="wizard-chip" data-value="بنات" onclick="toggleWizChip(this, 'wiz-gender', true)">♀️ بنات</button>
+              <button class="wizard-chip selected" data-value="مختلط" onclick="toggleWizChip(this, 'wiz-gender', true)">🤝 مختلط</button>
+            </div>
+          </div>
+
+          <div class="wizard-field">
+            <label>قواعد السكن / ملاحظات</label>
+            <textarea id="wiz-rules" placeholder="مثلاً: ممنوع التدخين، هدوء بعد 11 بالليل..."></textarea>
+          </div>
+        </div>
+
+        <!-- Step 4: Verification Documents -->
+        <div class="wizard-step" data-wizard-step="4">
+          <h3>📄 التوثيق والمستندات</h3>
+          <p style="color: var(--color-text-secondary); font-size: 13px; margin-bottom: 20px; line-height: 1.7;">
+            عشان تبقى مالك موثّق ✅ — ارفع المستندات دي. فريقنا هيراجعها في أقل من 24 ساعة.
+          </p>
+
+          <div class="wizard-field">
+            <label>صورة البطاقة (الوجه الأمامي)</label>
+            <div class="wizard-upload-zone" onclick="document.getElementById('upload-id').click()">
+              <div class="upload-icon">🪪</div>
+              <div class="upload-text">اضغط هنا لرفع صورة البطاقة</div>
+              <div class="upload-hint">JPG أو PNG — حد أقصى 5 ميجا</div>
+              <input type="file" id="upload-id" accept="image/*" style="display:none" />
+            </div>
+          </div>
+
+          <div class="wizard-field">
+            <label>عقد الملكية أو الإيجار</label>
+            <div class="wizard-upload-zone" onclick="document.getElementById('upload-contract').click()">
+              <div class="upload-icon">📋</div>
+              <div class="upload-text">اضغط هنا لرفع العقد</div>
+              <div class="upload-hint">PDF أو صورة — حد أقصى 10 ميجا</div>
+              <input type="file" id="upload-contract" accept="image/*,.pdf" style="display:none" />
+            </div>
+          </div>
+
+          <div class="wizard-field">
+            <label>صور الشقة (3 صور على الأقل)</label>
+            <div class="wizard-upload-zone" onclick="document.getElementById('upload-photos').click()">
+              <div class="upload-icon">📸</div>
+              <div class="upload-text">ارفع صور الشقة</div>
+              <div class="upload-hint">JPG أو PNG — حد أقصى 5 ميجا لكل صورة</div>
+              <input type="file" id="upload-photos" accept="image/*" multiple style="display:none" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Success State -->
+        <div class="wizard-success" id="wizard-success">
+          <div class="wizard-success-icon">🎉</div>
+          <h3>تم إرسال شقتك للمراجعة!</h3>
+          <p>فريق سكن هيراجع بياناتك ومستنداتك في أقل من 24 ساعة.<br/>هنبعتلك إشعار أول ما يتم التوثيق ✅</p>
+          <button class="btn btn-accent btn-lg" onclick="closeWizard()">تمام — رجعني للوحة التحكم</button>
+        </div>
+      </div>
+
+      <!-- Footer Nav -->
+      <div class="wizard-footer" id="wizard-footer">
+        <div class="wizard-step-info" id="wizard-step-info">الخطوة 1 من 4</div>
+        <div class="wizard-footer-actions">
+          <button class="btn btn-ghost" id="wizard-prev-btn" onclick="wizardPrev()" style="display:none">← السابق</button>
+          <button class="btn btn-accent" id="wizard-next-btn" onclick="wizardNext()">التالي →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       ONBOARDING MODAL — Complete Profile
+       ══════════════════════════════════════════════════════════════ -->
+  <div class="modal-backdrop" id="onboarding-modal" style="display: none; opacity: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(12px); z-index: 9999;">
+    <div class="modal auth-modal-google" style="background: rgba(255,255,255,0.85); backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,0.4); box-shadow: 0 25px 50px rgba(0,0,0,0.15); border-radius: 24px; padding: 32px; max-width: 400px; width: 90%;">
+      <div class="auth-google-header">
+        <h2 class="auth-google-title" style="font-size: 1.5rem; margin-bottom: 8px;">مرحباً بك في سكن! 🏡</h2>
+        <p class="auth-google-subtitle" style="font-size: 1rem;">لإكمال ملفك الشخصي، يرجى تزويدنا بالآتي:</p>
+      </div>
+      
+      <div class="wizard-field" style="margin-top: 24px; text-align: right;">
+        <label style="font-weight: 600; margin-bottom: 12px; display: block;">أنا...</label>
+        <div class="wizard-chips" id="onboarding-role-chips" style="display: flex; gap: 12px;">
+          <button class="wizard-chip selected" data-value="student" onclick="toggleWizChip(this, 'onboarding-role-chips', true)" style="flex: 1; text-align: center; padding: 12px;">🎓 طالب</button>
+          <button class="wizard-chip" data-value="host" onclick="toggleWizChip(this, 'onboarding-role-chips', true)" style="flex: 1; text-align: center; padding: 12px;">🏠 مالك سكن</button>
+        </div>
+      </div>
+
+      <div class="wizard-field" style="margin-top: 20px; text-align: right;">
+        <label style="font-weight: 600; margin-bottom: 12px; display: block;">رقم الهاتف</label>
+        <input type="tel" id="onboarding-phone" placeholder="01012345678" dir="ltr" style="width: 100%; padding: 14px; border-radius: 12px; border: 1px solid var(--color-border); background: var(--color-surface); font-family: inherit; font-size: 1rem;" />
+      </div>
+
+      <button class="btn btn-accent w-full btn-lg" id="btn-onboarding-submit" onclick="submitOnboarding()" style="margin-top: 32px; border-radius: 12px;">
+        حفظ والبدء
+      </button>
+
+      <button class="btn btn-ghost w-full mt-4 text-muted" onclick="logout()" style="margin-top: 12px; border-radius: 12px; font-size: 0.95rem; color: var(--color-text-light);">
+        الرجوع وتسجيل الخروج
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
+
